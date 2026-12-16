@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f6f0">
+  <title>ShikshaSetu — Field desk</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2322251e'/%3E%3Cpath d='M6 24V13l10-5 10 5v11M6 24h20M11 24v-8m5 8v-8m5 8v-8' fill='none' stroke='%23d9fa70' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M5 16h14l-2-3V9a5 5 0 0 0-10 0v4zM10 19a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8.7 8.7 0 0 1 10 3a9 9 0 1 0 10 11z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/></symbol>
+    <symbol id="i-chev-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-chev-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-chev-down" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="11" cy="8" r="4"/><path d="M3 21v-2a8 8 0 0 1 16 0v2M18 4a3 3 0 0 1 0 6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-7m5 7H3"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8m-8 3h5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5zM4 5.5v16M8 7h8m-8 4h6"/></symbol>
+    <symbol id="i-school" viewBox="0 0 24 24"><path d="M4 21V9l8-5 8 5v12M2 21h20M9 21v-6h6v6"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m3 11 18-8-8 18-2.5-7.5zM10.5 13.5 21 3"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 21h20zM12 9v5m0 3h.01"/></symbol>
+  </svg>
+
+  <div class="app" id="app">
+    <button class="scrim" id="scrim" type="button" aria-label="Close navigation"></button>
+
+    <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+      <div class="brandrow">
+        <button class="round-btn" id="railToggle" type="button" aria-label="Collapse sidebar" aria-expanded="true" aria-controls="sidebar">
+          <svg class="icon" aria-hidden="true"><use href="#i-chev-left"></use></svg>
+        </button>
+        <a class="brand" href="#overview" aria-label="ShikshaSetu overview">
+          <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M5 29V15L20 7l15 8v14M5 29h30M12 29V19m8 10V19m8 10V19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>ShikshaSetu</span>
+        </a>
+      </div>
+
+      <button class="workspace" type="button" aria-label="Switch workspace">
+        <span class="labelmark"><svg class="icon" aria-hidden="true"><use href="#i-school"></use></svg></span>
+        <span class="wsname">Gramin Shiksha Vikas Foundation<small>Field workspace</small></span>
+        <svg class="icon" aria-hidden="true"><use href="#i-chev-down"></use></svg>
+      </button>
+
+      <nav aria-label="Main navigation">
+        <div class="navgroup">
+          <span class="eyebrow">Workspace</span>
+          <button class="navitem is-active" type="button" data-view="overview" data-title="Overview" aria-current="page">
+            <svg class="icon" aria-hidden="true"><use href="#i-grid"></use></svg><span>Overview</span>
+          </button>
+          <button class="navitem" type="button" data-view="students" data-title="Student Records">
+            <svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg><span>Students</span>
+          </button>
+        </div>
+        <div class="navgroup">
+          <span class="eyebrow">Intelligence</span>
+          <button class="navitem" type="button" data-view="predictions" data-title="ML Predictions">
+            <svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg><span>Predictions</span>
+          </button>
+          <button class="navitem" type="button" data-view="assistant" data-title="RAG Assistant">
+            <svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg><span>Assistant</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebottom">
+        <div class="sidestamp"><i class="dot"></i>Local demo workspace</div>
+        <button class="profile" type="button" aria-label="Open coordinator profile">
+          <span class="avatar"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span>
+          <span class="who">Coordinator<small>Field workspace</small></span>
+          <svg class="icon" aria-hidden="true"><use href="#i-chev-right"></use></svg>
+        </button>
+      </div>
+    </aside>
+
+    <div class="content">
+      <header class="topbar">
+        <div class="crumb">
+          <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+            <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+          </button>
+          <span class="dim">Gramin Shiksha Vikas Foundation</span>
+          <span class="sep">/</span>
+          <strong id="crumbCurrent">Overview</strong>
+        </div>
+        <div class="topactions">
+          <label class="search">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+            <span class="sr-only">Search workspace</span>
+            <input id="globalSearch" type="search" placeholder="Search" autocomplete="off">
+            <kbd>Ctrl K</kbd>
+          </label>
+          <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark theme">
+            <svg class="icon theme-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+            <svg class="icon theme-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+          </button>
+          <button class="icon-btn badged" type="button" aria-label="Notifications">
+            <svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="main" id="main" tabindex="-1">
+        <section class="view" data-panel="overview">
+          <div class="heading">
+            <div>
+              <h1>Field overview<span class="accent">.</span></h1>
+              <p>Attendance, assessment, and dropout risk across partner centers.</p>
+            </div>
+            <button class="btn" id="exportBtn" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>Export report
+            </button>
+          </div>
+
+          <section class="metrics" aria-label="Key metrics">
+            <article class="metric">
+              <div class="metric-label">
+                <span class="tileicon" style="background:#dfedb8"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span>
+                Students tracked
+              </div>
+              <div class="metric-pair">
+                <b>—</b>
+                <svg class="spark placeholder" viewBox="0 0 80 28" aria-hidden="true">
+                  <path d="M2 14h76"/>
+                </svg>
+              </div>
+              <small>Connect student records</small>
+            </article>
+
+            <article class="metric">
+              <div class="metric-label">
+                <span class="tileicon" style="background:#e5d9fa"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg></span>
+                Attendance rate
+              </div>
+              <div class="metric-pair">
+                <b>—</b>
+                <svg class="spark placeholder" viewBox="0 0 80 28" aria-hidden="true">
+                  <path d="M2 14h76"/>
+                </svg>
+              </div>
+              <small>Connect attendance data</small>
+            </article>
+
+            <article class="metric">
+              <div class="metric-label">
+                <span class="tileicon" style="background:#ffddc9"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg></span>
+                High-risk students
+              </div>
+              <div class="metric-pair">
+                <b>—</b>
+                <svg class="spark placeholder" viewBox="0 0 80 28" aria-hidden="true">
+                  <path d="M2 14h76"/>
+                </svg>
+              </div>
+              <small>Connect prediction output</small>
+            </article>
+          </section>
+
+          <div class="board">
+            <section class="panel chart-panel" aria-labelledby="chartTitle">
+              <div class="panel-top">
+                <h2 id="chartTitle">Attendance activity</h2>
+                <span class="tag">Awaiting data</span>
+              </div>
+              <div class="chart-value"><b>—</b><span class="chart-state">No attendance data</span></div>
+
+              <div class="plotbox">
+                <div class="yaxis" aria-hidden="true"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+                <svg class="plot" viewBox="0 0 600 190" preserveAspectRatio="none" role="img" aria-label="Empty attendance trend chart waiting for data">
+                  <g stroke="#4a5141" stroke-width="1" stroke-dasharray="2 5">
+                    <path d="M0 12h600"/><path d="M0 57h600"/><path d="M0 102h600"/><path d="M0 147h600"/><path d="M0 188h600"/>
+                  </g>
+                </svg>
+                <div class="plot-empty">
+                  <svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg>
+                  <b>Attendance trends will appear here</b>
+                  <span>Connect the attendance dataset to render the chart.</span>
+                </div>
+                <div class="xaxis" aria-hidden="true"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span><span>08</span><span>09</span><span>10</span><span>11</span><span>12</span></div>
+              </div>
+            </section>
+
+            <section class="panel feature-panel" aria-labelledby="spotlightTitle">
+              <div class="panel-top">
+                <span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>Student spotlight</span>
+                <span class="count">Awaiting records</span>
+              </div>
+
+              <div class="artstage">
+                <div class="art">
+                  <div class="seal" aria-hidden="true">
+                    <svg viewBox="0 0 80 80" aria-hidden="true">
+                      <g fill="none" stroke="#263018" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M40 26v30"/>
+                        <path d="M40 26c-6-4-13-5-22-3v30c9-2 16-1 22 3 6-4 13-5 22-3V23c-9-2-16-1-22 3z"/>
+                        <path d="M18 31v9M62 31v9"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <div class="record-card" aria-hidden="true">
+                    <span class="card-kicker">ShikshaSetu / File</span>
+                    <svg class="card-art" viewBox="0 0 120 120" aria-hidden="true">
+                      <g fill="none" stroke="#2b2433" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 56 60 28l44 28"/>
+                        <path d="M25 55v40h70V55"/>
+                        <path d="M49 95V73a11 11 0 0 1 22 0v22"/>
+                        <path d="M35 64h9v9h-9zM76 64h9v9h-9z"/>
+                        <path d="M60 19v9"/>
+                        <circle cx="60" cy="15" r="3.5"/>
+                        <path d="M12 95h96"/>
+                        <path d="M20 104h80"/>
+                      </g>
+                    </svg>
+                    <span class="card-name">STUDENT<br>RECORD</span>
+                    <span class="card-meta">AWAITING DATA</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="artfoot">
+                <div>
+                  <h2 id="spotlightTitle">No student selected</h2>
+                  <p class="sub">Connect student records to preview a priority learner here.</p>
+                </div>
+                <a class="ghost" href="#students" data-go="students">View records <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+              </div>
+            </section>
+          </div>
+
+          <div class="lower">
+            <section class="sectioncard" aria-labelledby="attentionTitle">
+              <div class="splithead">
+                <h2 id="attentionTitle">Students needing attention</h2>
+                <a class="ghost" href="#students" data-go="students">View all <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+              </div>
+              <div class="tablewrap">
+                <table class="table">
+                  <caption class="sr-only">Students ranked by dropout risk</caption>
+                  <thead><tr><th scope="col">Student</th><th scope="col">Risk</th><th scope="col">Attendance</th></tr></thead>
+                  <tbody>
+                    <tr>
+                      <td colspan="3">
+                        <div class="empty-state">
+                          <svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>
+                          <b>No students loaded</b>
+                          <span>Student data will appear here once connected.</span>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="sectioncard drivers" aria-labelledby="driversTitle">
+              <div class="splithead">
+                <h2 id="driversTitle">Risk drivers</h2>
+                <span class="tag">Awaiting data</span>
+              </div>
+              <div class="empty-state">
+                <svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg>
+                <b>No risk breakdown yet</b>
+                <span>Drivers will appear after predictions are generated.</span>
+              </div>
+              <p class="driver-foot">Model and driver details will be added by the ML team. <a href="#predictions" data-go="predictions">View predictions</a></p>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" data-panel="students" hidden>
+          <div class="page-head">
+            <div>
+              <h1>Student records<span class="accent">.</span></h1>
+              <p>Search, filter, and review student attendance and assessment data.</p>
+            </div>
+            <span class="pill">No records loaded</span>
+          </div>
+
+          <section class="sectioncard">
+            <div class="toolbar" aria-label="Student filters">
+              <input class="input" type="search" placeholder="Find a student, center, or ID" aria-label="Find a student">
+              <select class="select" aria-label="State"><option>All states</option></select>
+              <select class="select" aria-label="Risk level"><option>All risk levels</option><option>High</option><option>Medium</option><option>Low</option></select>
+              <button class="softbtn" type="button">Reset</button>
+            </div>
+            <div class="tablewrap">
+              <table class="table">
+                <caption class="sr-only">Student records with attendance, assessment score, and dropout risk</caption>
+                <thead>
+                  <tr><th scope="col">Student</th><th scope="col">Center</th><th scope="col">State</th><th scope="col">Attendance</th><th scope="col">Score</th><th scope="col">Risk</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="6">
+                      <div class="empty-state">
+                        <svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>
+                        <b>No student records</b>
+                        <span>Connect the student dataset to populate this table.</span>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="pagination">
+              <span>Showing 0 of 0</span>
+              <div class="pills"><button class="softbtn" type="button" disabled>Previous</button><button class="softbtn" type="button" disabled>Next</button></div>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" data-panel="predictions" hidden>
+          <div class="page-head">
+            <div>
+              <h1>ML predictions<span class="accent">.</span></h1>
+              <p>Dropout risk signals to help coordinators prioritise support.</p>
+            </div>
+            <span class="pill">Model pending</span>
+          </div>
+
+          <div class="banner">
+            <div class="banner-left"><i class="dot"></i><b>Prediction service</b><span>Not connected</span></div>
+            <span class="tag">Awaiting model</span>
+          </div>
+
+          <div class="risk-summary">
+            <div class="risk-card high"><span>High risk</span><b>—</b></div>
+            <div class="risk-card medium"><span>Medium risk</span><b>—</b></div>
+            <div class="risk-card low"><span>Low risk</span><b>—</b></div>
+          </div>
+
+          <section class="sectioncard">
+            <div class="splithead"><h2>Priority predictions</h2><span class="tag">Awaiting model</span></div>
+            <div class="tablewrap">
+              <table class="table">
+                <caption class="sr-only">Dropout risk predictions</caption>
+                <thead><tr><th scope="col">Student</th><th scope="col">Risk score</th><th scope="col">Recommendation</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td colspan="3">
+                      <div class="empty-state">
+                        <svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg>
+                        <b>No predictions available</b>
+                        <span>Risk scores and recommendations will appear once the model is connected.</span>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">Risk scores are decision support, not automatic action. A coordinator should review context before intervening.</p>
+          </section>
+        </section>
+
+        <section class="view" data-panel="assistant" hidden>
+          <div class="page-head">
+            <div>
+              <h1>Curriculum assistant<span class="accent">.</span></h1>
+              <p>Ask questions grounded in local curriculum guides and centre notes.</p>
+            </div>
+            <span class="pill">Retrieval offline</span>
+          </div>
+
+          <div class="assistant-grid">
+            <section class="sectioncard chat-panel" aria-labelledby="chatTitle">
+              <div class="chat-head"><h2 id="chatTitle">Ask ShikshaSetu</h2><span class="tag">Not connected</span></div>
+              <div class="thread" role="log" aria-live="polite">
+                <div class="empty-state">
+                  <svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg>
+                  <b>No conversation yet</b>
+                  <span>Ask a question once the retrieval service is connected.</span>
+                </div>
+              </div>
+              <form class="composer">
+                <input class="input" id="assistantInput" type="text" placeholder="Ask about attendance, assessment, or curriculum…" aria-label="Ask the curriculum assistant">
+                <button class="btn" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>Send</button>
+              </form>
+            </section>
+
+            <aside>
+              <section class="sectioncard side-card">
+                <h2>Suggested questions</h2>
+                <button class="suggest" type="button" data-prompt="What does the attendance policy say about long absences?">What does the attendance policy say about long absences?</button>
+                <button class="suggest" type="button" data-prompt="How can I run a remedial maths session?">How can I run a remedial maths session?</button>
+                <button class="suggest" type="button" data-prompt="Which activities support low-confidence readers?">Which activities support low-confidence readers?</button>
+              </section>
+              <section class="sectioncard side-card" style="margin-top:16px">
+                <h2>Sources</h2>
+                <div class="empty-state compact">
+                  <svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>
+                  <b>No sources yet</b>
+                  <span>Grounded citations will appear here.</span>
+                </div>
+                <div class="offline"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>Assistant preview — retrieval not connected yet.</div>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <footer class="foot">
+          <span>ShikshaSetu · Gramin Shiksha Vikas Foundation</span>
+          <span>Local demo · No data leaves this device</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="student-search.js"></script>
+  <script src="students-mock-api.js"></script>
+  <script src="students-view.js"></script>
+  <script src="students-controller.js"></script>
+</body>
+</html>
