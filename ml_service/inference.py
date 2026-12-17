@@ -147,3 +147,4 @@ def predict_dropout(record: dict[str, Any]) -> dict[str, Any]:
         "risk_score": risk_score,
         "recommendation": generate_recommendation(risk_score),
     }
+
