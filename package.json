@@ -1,0 +1,12 @@
+{
+  "name": "shikshasetu-core-ui-sprint-4",
+  "version": "1.1.0",
+  "private": true,
+  "description": "ShikshaSetu dashboard with reviewed UI states, offline mock data, and automated tests",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
