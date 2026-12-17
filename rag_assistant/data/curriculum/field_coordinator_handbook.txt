@@ -1,0 +1,10 @@
+Field Coordinator Operations & Resource Allocation Handbook
+
+1. Offline-First Data Hygiene
+Field coordinators must export attendance and assessment CSV logs every Friday by 5:00 PM. Before uploading or merging logs, verify that dates follow ISO format (YYYY-MM-DD), student IDs match the center roster, and missing numeric scores are left blank rather than filled with zeros.
+
+2. Learning Kit & Resource Distribution
+Resource allocation across the three operating states depends on active enrollment and dropout-risk density. Centers with more than 25% Red Alert students receive priority allocation for solar study lamps, bilingual workbooks, and volunteer tutor hours.
+
+3. Community Engagement and Parent Meetings
+Monthly Mata-Pita (Parent-Teacher) circles are held on the first Saturday of each month. Coordinators share simple visual progress cards showing attendance streaks and reading level growth, avoiding technical jargon.
