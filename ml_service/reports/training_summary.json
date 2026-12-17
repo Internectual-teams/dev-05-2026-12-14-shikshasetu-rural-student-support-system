@@ -1,0 +1,51 @@
+{
+    "model": "RandomForestClassifier",
+    "total_samples": 600,
+    "class_distribution": {
+        "0": 367,
+        "1": 233
+    },
+    "metrics": {
+        "n_splits": 5,
+        "accuracy_mean": 0.5966666666666667,
+        "accuracy_std": 0.025055493963954824,
+        "f1_mean": 0.5201334490896268,
+        "f1_std": 0.03712451319533349,
+        "accuracy_per_fold": [
+            0.6083333333333333,
+            0.6,
+            0.5583333333333333,
+            0.5833333333333334,
+            0.6333333333333333
+        ],
+        "f1_per_fold": [
+            0.4946236559139785,
+            0.5714285714285714,
+            0.46464646464646464,
+            0.5283018867924528,
+            0.5416666666666666
+        ]
+    },
+    "feature_importance": [
+        {
+            "feature": "numerical__attendance_rate",
+            "importance": 0.5526224638148306
+        },
+        {
+            "feature": "numerical__test_score",
+            "importance": 0.3775804951089933
+        },
+        {
+            "feature": "categorical__state_Karnataka",
+            "importance": 0.02961280929042848
+        },
+        {
+            "feature": "categorical__state_Kerala",
+            "importance": 0.021308314334071977
+        },
+        {
+            "feature": "categorical__state_Tamil Nadu",
+            "importance": 0.0188759174516756
+        }
+    ]
+}
