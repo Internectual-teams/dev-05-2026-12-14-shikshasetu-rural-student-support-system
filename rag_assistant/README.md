@@ -1,28 +1,25 @@
-# AAI-0002-W4-01 - Implement Document Chunking and Embedding Generator
+# ShikshaSetu Agentic AI RAG Assistant
 
 > **Project:** ShikshaSetu Rural Student Support System (Gramin Shiksha Vikas Foundation)  
 > **Team:** Team-gamma · **Role:** Agentic AI Developer · **Part:** Agentic AI RAG Assistant
 
-Processes rural education curriculum and field coordinator guidelines into clean overlapping text chunks and deterministic offline mock embeddings stored in `data/curriculum_chunks.json`.
-
-## Acceptance Criteria
-- [x] Documents are split into clean overlapping text chunks.
-- [x] Embeddings are generated and formatted into a JSON vector database file (`data/curriculum_chunks.json` with `chunk_id`, `content`, `embedding`).
-- [x] Includes unit tests for chunking logic and edge cases.
-- [x] Code is structured cleanly with type hints and error handling.
+## Implemented Tickets
+- **AAI-0002-W4-01:** Loads rural education curriculum guidelines, splits them into overlapping word-boundary-aware chunks, generates deterministic offline mock embeddings, and writes `data/curriculum_chunks.json`.
+- **AAI-0002-W4-02:** Vector similarity retriever (`rag_assistant/retriever.py`) supporting cosine similarity and Euclidean distance metrics, top-`k` ranking with citation metadata, and edge-case handling.
 
 ## How to Run
 
-### Generate Curriculum Chunks & Vector Store
+### 1. Generate Curriculum Chunks & Vector Store
 ```bash
 python rag_assistant/main.py
 ```
-Optional flags:
+
+### 2. Run Vector Similarity Retrieval
 ```bash
-python rag_assistant/main.py --chunk-size 350 --chunk-overlap 60 --embedding-dim 64
+python rag_assistant/retriever.py
 ```
 
-### Run Unit Tests
+### 3. Run Unit Tests
 ```bash
 pytest rag_assistant/tests -v
 ```
