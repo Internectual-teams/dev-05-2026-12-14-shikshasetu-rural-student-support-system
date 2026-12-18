@@ -1,8 +1,14 @@
-"""SD-036-W2-01: Design Responsive Dashboard Layout with HTML and CSS"""
+"""PY-0002-W4-04: Optimize Data Pipeline Performance and Write Test Suite."""
 
-def main():
-    print("Hello from SD-036-W2-01")
+import sys
+
+from shiksha_setu.cli import main as cli_main
+
+
+def main() -> int:
+    """Entry point delegating to the ShikshaSetu CLI."""
+    return cli_main()
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
